@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'theme.dart';
 
 void main() => runApp(MyApp());
@@ -25,7 +24,9 @@ class HomePage extends StatelessWidget {
       body: Center(
         child: Text(
           'Hallo dunia',
-          style: secondaryTextStyle,
+          style: secondaryTextStyle.copyWith(
+            fontSize: 50,
+          ),
         ),
       ),
     );

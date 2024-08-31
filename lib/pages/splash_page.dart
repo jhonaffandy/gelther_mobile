@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:gelther/theme.dart';
 
 class SplashPage extends StatelessWidget {
   const SplashPage({super.key});
@@ -6,8 +7,17 @@ class SplashPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: backgroundColor1,
       body: Center(
-        child: Text('splash screen'),
+        child: Container(
+          width: 130,
+          height: 150,
+          decoration: BoxDecoration(
+            image: DecorationImage(
+              image: AssetImage('assets/image_splash.png'),
+            ),
+          ),
+        ),
       ),
     );
   }

@@ -12,10 +12,10 @@ Color primaryTextColor = Color(0xffF1F0F2);
 Color secondaryTextColor = Color(0xff999999);
 
 TextStyle primaryTextStyle = GoogleFonts.poppins(
-  color: primaryColor,
+  color: primaryTextColor,
 );
 TextStyle secondaryTextStyle = GoogleFonts.poppins(
-  color: secondaryColor,
+  color: secondaryTextColor,
 );
 TextStyle priceTextStyle = GoogleFonts.poppins(
   color: priceColor,

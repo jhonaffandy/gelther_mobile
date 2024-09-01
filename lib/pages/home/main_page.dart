@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:gelther/pages/home/chat_page.dart';
+import 'package:gelther/pages/home/home_page.dart';
+import 'package:gelther/pages/home/profile_page.dart';
+import 'package:gelther/pages/home/wishlist_page.dart';
 import 'package:gelther/theme.dart';
 
 class MainPage extends StatefulWidget {
@@ -84,12 +88,31 @@ class _MainPageState extends State<MainPage> {
       );
     }
 
+    Widget body() {
+      switch (currentIndex) {
+        case 0:
+          return HomePage();
+          break;
+        case 1:
+          return ChatPage();
+          break;
+        case 2:
+          return WishlistPage();
+          break;
+        case 3:
+          return ProfilePage();
+          break;
+        default:
+          return HomePage();
+          break;
+      }
+    }
+
     return Scaffold(
-      backgroundColor: backgroundColor1,
-      floatingActionButton: cartButton(),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-      bottomNavigationBar: customBottomNav(),
-      body: Center(child: Text('main page')),
-    );
+        backgroundColor: backgroundColor1,
+        floatingActionButton: cartButton(),
+        floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+        bottomNavigationBar: customBottomNav(),
+        body: body());
   }
 }

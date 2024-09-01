@@ -26,6 +26,9 @@ TextStyle subtitleTextStyle = GoogleFonts.poppins(
 TextStyle priceTextStyle = GoogleFonts.poppins(
   color: priceColor,
 );
+TextStyle purpleTextStyle = GoogleFonts.poppins(
+  color: primaryColor,
+);
 
 FontWeight light = FontWeight.w300;
 FontWeight regular = FontWeight.w400;

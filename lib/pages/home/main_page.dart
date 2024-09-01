@@ -1,8 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:gelther/theme.dart';
 
-class MainPage extends StatelessWidget {
+class MainPage extends StatefulWidget {
   const MainPage({super.key});
+
+  @override
+  State<MainPage> createState() => _MainPageState();
+}
+
+class _MainPageState extends State<MainPage> {
+  int currentIndex = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -28,6 +35,13 @@ class MainPage extends StatelessWidget {
           notchMargin: 10,
           clipBehavior: Clip.antiAlias,
           child: BottomNavigationBar(
+            currentIndex: currentIndex,
+            onTap: (value) {
+              print(value);
+              setState(() {
+                currentIndex = value;
+              });
+            },
             elevation: 0,
             backgroundColor: backgroundColor4,
             type: BottomNavigationBarType.fixed,
@@ -36,6 +50,7 @@ class MainPage extends StatelessWidget {
                 icon: Image.asset(
                   'assets/icon_home.png',
                   width: 21,
+                  color: currentIndex == 0 ? primaryColor : Color(0xff808191),
                 ),
                 label: '',
               ),
@@ -43,6 +58,7 @@ class MainPage extends StatelessWidget {
                 icon: Image.asset(
                   'assets/icon_chat.png',
                   width: 20,
+                  color: currentIndex == 1 ? primaryColor : Color(0xff808191),
                 ),
                 label: '',
               ),
@@ -50,6 +66,7 @@ class MainPage extends StatelessWidget {
                 icon: Image.asset(
                   'assets/icon_wishlist.png',
                   width: 20,
+                  color: currentIndex == 2 ? primaryColor : Color(0xff808191),
                 ),
                 label: '',
               ),
@@ -57,6 +74,7 @@ class MainPage extends StatelessWidget {
                 icon: Image.asset(
                   'assets/icon_profile.png',
                   width: 18,
+                  color: currentIndex == 3 ? primaryColor : Color(0xff808191),
                 ),
                 label: '',
               ),

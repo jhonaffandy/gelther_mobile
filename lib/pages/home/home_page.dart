@@ -46,27 +46,105 @@ class HomePage extends StatelessWidget {
     Widget categories() {
       return Container(
         margin: EdgeInsets.only(top: defaultMargin),
-        child: Row(
-          children: [
-            SizedBox(
-              width: defaultMargin,
-            ),
-            Container(
-              padding: EdgeInsets.symmetric(
-                horizontal: 12,
-                vertical: 10,
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: [
+              SizedBox(
+                width: defaultMargin,
               ),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(12),
-                color: primaryColor,
+              Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 10,
+                ),
+                margin: EdgeInsets.only(
+                  right: 16,
+                ),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12),
+                  color: primaryColor,
+                ),
+                child: Text(
+                  'All Shoes',
+                  style: primaryTextStyle.copyWith(
+                      fontSize: 13, fontWeight: medium),
+                ),
               ),
-              child: Text(
-                'All Shoes',
-                style:
-                    primaryTextStyle.copyWith(fontSize: 13, fontWeight: medium),
+              Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 10,
+                ),
+                margin: EdgeInsets.only(
+                  right: 16,
+                ),
+                decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(12),
+                    color: transparentColor,
+                    border: Border.all(color: subtitleColor)),
+                child: Text(
+                  'Running',
+                  style: subtitleTextStyle.copyWith(
+                      fontSize: 13, fontWeight: medium),
+                ),
               ),
-            )
-          ],
+              Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 10,
+                ),
+                margin: EdgeInsets.only(
+                  right: 16,
+                ),
+                decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(12),
+                    color: transparentColor,
+                    border: Border.all(color: subtitleColor)),
+                child: Text(
+                  'Training',
+                  style: subtitleTextStyle.copyWith(
+                      fontSize: 13, fontWeight: medium),
+                ),
+              ),
+              Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 10,
+                ),
+                margin: EdgeInsets.only(
+                  right: 16,
+                ),
+                decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(12),
+                    color: transparentColor,
+                    border: Border.all(color: subtitleColor)),
+                child: Text(
+                  'Basketball',
+                  style: subtitleTextStyle.copyWith(
+                      fontSize: 13, fontWeight: medium),
+                ),
+              ),
+              Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 10,
+                ),
+                margin: EdgeInsets.only(
+                  right: 16,
+                ),
+                decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(12),
+                    color: transparentColor,
+                    border: Border.all(color: subtitleColor)),
+                child: Text(
+                  'Hikking',
+                  style: subtitleTextStyle.copyWith(
+                      fontSize: 13, fontWeight: medium),
+                ),
+              ),
+            ],
+          ),
         ),
       );
     }

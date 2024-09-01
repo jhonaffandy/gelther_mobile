@@ -70,6 +70,11 @@ class DetailChatPage extends StatelessWidget {
                   ),
                 ),
               ),
+            ),
+            SizedBox(width: 20),
+            Image.asset(
+              'assets/icon_submit.png',
+              width: 45,
             )
           ],
         ),

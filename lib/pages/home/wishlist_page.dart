@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:gelther/widgets/wishlist_card.dart';
 
 import '../../theme.dart';
 
@@ -47,6 +48,7 @@ class WishlistPage extends StatelessWidget {
               Text('Let\'s find your favorite shoes',
                   style: secondaryTextStyle),
               const SizedBox(height: 20),
+              // ignore: sized_box_for_whitespace
               Container(
                 height: 44,
                 child: TextButton(
@@ -76,10 +78,27 @@ class WishlistPage extends StatelessWidget {
       );
     }
 
+    Widget content() {
+      return Expanded(
+        child: Container(
+          color: backgroundColor3,
+          child: ListView(
+            padding: EdgeInsets.symmetric(horizontal: defaultMargin),
+            children: [
+              WishlistCard(),
+              WishlistCard(),
+              WishlistCard(),
+            ],
+          ),
+        ),
+      );
+    }
+
     return Column(
       children: [
         header(),
-        emptyWishlist(),
+        // emptyWishlist(),
+        content(),
       ],
     );
   }

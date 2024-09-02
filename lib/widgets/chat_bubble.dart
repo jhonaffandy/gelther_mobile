@@ -7,9 +7,14 @@ import 'package:google_fonts/google_fonts.dart';
 class ChatBubble extends StatelessWidget {
   final String text;
   final bool isSender;
+  final bool hasProduct;
 
   // const ChatBubble({super.key});
-  const ChatBubble({super.key, this.isSender = false, this.text = ''});
+  const ChatBubble(
+      {super.key,
+      this.isSender = false,
+      this.text = '',
+      this.hasProduct = false});
 
   @override
   Widget build(BuildContext context) {
@@ -93,7 +98,7 @@ class ChatBubble extends StatelessWidget {
         crossAxisAlignment:
             isSender ? CrossAxisAlignment.end : CrossAxisAlignment.start,
         children: [
-          productPreview(),
+          hasProduct ? productPreview() : SizedBox(),
           Row(
             mainAxisAlignment:
                 isSender ? MainAxisAlignment.end : MainAxisAlignment.start,

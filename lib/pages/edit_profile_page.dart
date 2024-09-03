@@ -36,6 +36,81 @@ class EditProfilePage extends StatelessWidget {
       );
     }
 
+    Widget nameInput() {
+      return Container(
+        width: double.infinity,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Name',
+              style: secondaryTextStyle.copyWith(fontSize: 13),
+            ),
+            // SizedBox(height: 4),
+            TextFormField(
+              style: primaryTextStyle,
+              decoration: InputDecoration(
+                hintText: 'Alex keinnzal',
+                hintStyle: primaryTextStyle.copyWith(fontSize: 16),
+                enabledBorder: UnderlineInputBorder(
+                    borderSide: BorderSide(color: subtitleColor)),
+              ),
+            )
+          ],
+        ),
+      );
+    }
+
+    Widget usernameInput() {
+      return Container(
+        width: double.infinity,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Username',
+              style: secondaryTextStyle.copyWith(fontSize: 13),
+            ),
+            // SizedBox(height: 4),
+            TextFormField(
+              style: primaryTextStyle,
+              decoration: InputDecoration(
+                hintText: '@alexkeinn',
+                hintStyle: primaryTextStyle.copyWith(fontSize: 16),
+                enabledBorder: UnderlineInputBorder(
+                    borderSide: BorderSide(color: subtitleColor)),
+              ),
+            )
+          ],
+        ),
+      );
+    }
+
+    Widget emailInput() {
+      return Container(
+        width: double.infinity,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Email Address',
+              style: secondaryTextStyle.copyWith(fontSize: 13),
+            ),
+            // SizedBox(height: 4),
+            TextFormField(
+              style: primaryTextStyle,
+              decoration: InputDecoration(
+                hintText: 'alex.kein@gmail.com',
+                hintStyle: primaryTextStyle.copyWith(fontSize: 16),
+                enabledBorder: UnderlineInputBorder(
+                    borderSide: BorderSide(color: subtitleColor)),
+              ),
+            )
+          ],
+        ),
+      );
+    }
+
     Widget content() {
       return Container(
         padding: EdgeInsets.all(defaultMargin),
@@ -52,7 +127,13 @@ class EditProfilePage extends StatelessWidget {
                   image: AssetImage('assets/image_profile.png'),
                 ),
               ),
-            )
+            ),
+            SizedBox(height: 30),
+            nameInput(),
+            SizedBox(height: 24),
+            usernameInput(),
+            SizedBox(height: 24),
+            emailInput(),
           ],
         ),
       );
@@ -62,6 +143,7 @@ class EditProfilePage extends StatelessWidget {
       backgroundColor: backgroundColor3,
       appBar: header(),
       body: content(),
+      resizeToAvoidBottomInset: false,
     );
   }
 }

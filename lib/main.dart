@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gelther/pages/detail_chat_page.dart';
+import 'package:gelther/pages/edit_profile_page.dart';
 import 'package:gelther/pages/home/main_page.dart';
 import 'package:gelther/pages/sign_in_page.dart';
 import 'package:gelther/pages/sign_up_page.dart';
@@ -20,6 +21,7 @@ class MyApp extends StatelessWidget {
         '/sign-up': (context) => const SignUpPage(),
         '/home': (context) => const MainPage(),
         '/chat-detail': (context) => const DetailChatPage(),
+        '/edit-profile': (context) => const EditProfilePage(),
       },
     );
   }

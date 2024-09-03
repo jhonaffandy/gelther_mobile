@@ -37,7 +37,25 @@ class EditProfilePage extends StatelessWidget {
     }
 
     Widget content() {
-      return Container();
+      return Container(
+        padding: EdgeInsets.all(defaultMargin),
+        width: double.infinity,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Container(
+              width: 100,
+              height: 100,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                image: DecorationImage(
+                  image: AssetImage('assets/image_profile.png'),
+                ),
+              ),
+            )
+          ],
+        ),
+      );
     }
 
     return Scaffold(

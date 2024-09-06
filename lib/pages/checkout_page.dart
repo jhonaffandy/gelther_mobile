@@ -44,6 +44,82 @@ class CheckoutPage extends StatelessWidget {
               ],
             ),
           ),
+
+          // NOTE Address Detail
+          Container(
+            margin: EdgeInsets.only(top: defaultMargin),
+            padding: EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              color: backgroundColor4,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Address Details',
+                  style: primaryTextStyle.copyWith(
+                    fontWeight: medium,
+                    fontSize: 16,
+                  ),
+                ),
+                SizedBox(height: 12),
+                Row(
+                  children: [
+                    Column(
+                      children: [
+                        Image.asset(
+                          'assets/icon_store_location.png',
+                          width: 40,
+                        ),
+                        Image.asset(
+                          'assets/icon_line.png',
+                          height: 30,
+                        ),
+                        Image.asset(
+                          'assets/icon_your_address.png',
+                          width: 40,
+                        )
+                      ],
+                    ),
+                    SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Store Location',
+                            style: subtitleTextStyle.copyWith(
+                              fontWeight: light,
+                              fontSize: 12,
+                            ),
+                          ),
+                          Text(
+                            'Adidas Core',
+                            style:
+                                primaryTextStyle.copyWith(fontWeight: medium),
+                          ),
+                          SizedBox(height: 30),
+                          Text(
+                            'Store Address',
+                            style: subtitleTextStyle.copyWith(
+                              fontWeight: light,
+                              fontSize: 12,
+                            ),
+                          ),
+                          Text(
+                            'Marsemoon',
+                            style:
+                                primaryTextStyle.copyWith(fontWeight: medium),
+                          ),
+                        ],
+                      ),
+                    )
+                  ],
+                ),
+              ],
+            ),
+          )
         ],
       );
     }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gelther/theme.dart';
+import 'package:gelther/widgets/cart_card.dart';
 
 class CartPage extends StatelessWidget {
   const CartPage({super.key});
@@ -72,26 +73,16 @@ class CartPage extends StatelessWidget {
     }
 
     Widget content() {
-      return Expanded(
-        child: Container(
-          width: double.infinity,
-          color: backgroundColor3,
-          child: ListView(
-            padding: EdgeInsets.symmetric(
-              horizontal: defaultMargin,
-            ),
-            children: [
-              // emptyCart(),
-            ],
-          ),
-        ),
+      return ListView(
+        padding: EdgeInsets.symmetric(horizontal: defaultMargin),
+        children: [CartCard()],
       );
     }
 
     return Scaffold(
       backgroundColor: backgroundColor3,
       appBar: header(),
-      body: emptyCart(),
+      body: content(),
     );
   }
 }

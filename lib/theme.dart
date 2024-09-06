@@ -19,24 +19,13 @@ Color subtitleColor = Color(0xff504F5E);
 Color transparentColor = Colors.transparent;
 Color blackColor = Color(0xff2E2E2E);
 
-TextStyle primaryTextStyle = GoogleFonts.poppins(
-  color: primaryTextColor,
-);
-TextStyle secondaryTextStyle = GoogleFonts.poppins(
-  color: secondaryTextColor,
-);
-TextStyle subtitleTextStyle = GoogleFonts.poppins(
-  color: subtitleColor,
-);
-TextStyle priceTextStyle = GoogleFonts.poppins(
-  color: priceColor,
-);
-TextStyle purpleTextStyle = GoogleFonts.poppins(
-  color: primaryColor,
-);
-TextStyle blackTextStyle = GoogleFonts.poppins(
-  color: blackColor,
-);
+TextStyle primaryTextStyle = GoogleFonts.poppins(color: primaryTextColor);
+TextStyle secondaryTextStyle = GoogleFonts.poppins(color: secondaryTextColor);
+TextStyle subtitleTextStyle = GoogleFonts.poppins(color: subtitleColor);
+TextStyle priceTextStyle = GoogleFonts.poppins(color: priceColor);
+TextStyle purpleTextStyle = GoogleFonts.poppins(color: primaryColor);
+TextStyle blackTextStyle = GoogleFonts.poppins(color: blackColor);
+TextStyle alertTextStyle = GoogleFonts.poppins(color: alertColor);
 
 FontWeight light = FontWeight.w300;
 FontWeight regular = FontWeight.w400;

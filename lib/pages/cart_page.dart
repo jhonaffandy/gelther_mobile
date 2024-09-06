@@ -17,6 +17,7 @@ class CartPage extends StatelessWidget {
         ),
         centerTitle: true,
         backgroundColor: backgroundColor1,
+        elevation: 0,
       );
     }
 

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:gelther/pages/cart_page.dart';
 import 'package:gelther/pages/detail_chat_page.dart';
 import 'package:gelther/pages/edit_profile_page.dart';
 import 'package:gelther/pages/home/main_page.dart';
@@ -24,6 +25,7 @@ class MyApp extends StatelessWidget {
         '/chat-detail': (context) => const DetailChatPage(),
         '/edit-profile': (context) => const EditProfilePage(),
         '/product': (context) => ProductPage(),
+        '/cart': (context) => CartPage(),
       },
     );
   }

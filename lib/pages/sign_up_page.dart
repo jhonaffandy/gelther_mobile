@@ -241,7 +241,8 @@ class SignUpPage extends StatelessWidget {
         margin: EdgeInsets.only(top: 30),
         child: TextButton(
           onPressed: () => {
-            Navigator.pushNamed(context, '/home'),
+            Navigator.pushNamedAndRemoveUntil(
+                context, '/home', (route) => false),
           },
           style: TextButton.styleFrom(
               backgroundColor: primaryColor,

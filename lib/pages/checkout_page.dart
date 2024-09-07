@@ -89,7 +89,7 @@ class CheckoutPage extends StatelessWidget {
                         children: [
                           Text(
                             'Store Location',
-                            style: subtitleTextStyle.copyWith(
+                            style: secondaryTextStyle.copyWith(
                               fontWeight: light,
                               fontSize: 12,
                             ),
@@ -102,7 +102,7 @@ class CheckoutPage extends StatelessWidget {
                           SizedBox(height: 30),
                           Text(
                             'Store Address',
-                            style: subtitleTextStyle.copyWith(
+                            style: secondaryTextStyle.copyWith(
                               fontWeight: light,
                               fontSize: 12,
                             ),
@@ -114,12 +114,73 @@ class CheckoutPage extends StatelessWidget {
                           ),
                         ],
                       ),
-                    )
+                    ),
                   ],
                 ),
               ],
             ),
-          )
+          ),
+
+          // NOTE Payment Summary
+          Container(
+            margin: EdgeInsets.only(top: defaultMargin),
+            padding: EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              color: backgroundColor4,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Payment Summary',
+                  style: primaryTextStyle.copyWith(fontSize: 16),
+                ),
+                SizedBox(height: 12),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text('Product Quantity',
+                        style: secondaryTextStyle.copyWith(fontSize: 12)),
+                    Text('2 Items', style: primaryTextStyle)
+                  ],
+                ),
+                SizedBox(height: 12),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text('Product Price',
+                        style: secondaryTextStyle.copyWith(fontSize: 12)),
+                    Text('\$575.96', style: primaryTextStyle)
+                  ],
+                ),
+                SizedBox(height: 12),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text('Shipping',
+                        style: secondaryTextStyle.copyWith(fontSize: 12)),
+                    Text('Free', style: primaryTextStyle)
+                  ],
+                ),
+                SizedBox(height: 12),
+                Divider(
+                  thickness: 1,
+                  color: Color(0xFF2E3141),
+                ),
+                SizedBox(height: 10),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text('Total',
+                        style: priceTextStyle.copyWith(fontWeight: semiBold)),
+                    Text('\$575.96',
+                        style: priceTextStyle.copyWith(fontWeight: semiBold))
+                  ],
+                ),
+              ],
+            ),
+          ),
         ],
       );
     }

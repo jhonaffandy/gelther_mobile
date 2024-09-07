@@ -181,6 +181,44 @@ class CheckoutPage extends StatelessWidget {
               ],
             ),
           ),
+
+          //NOTE Checkout Button
+          SizedBox(height: defaultMargin),
+          Divider(
+            thickness: 1,
+            color: Color(0xFF2E3141),
+          ),
+          Container(
+            margin: EdgeInsets.symmetric(
+              vertical: defaultMargin,
+            ),
+            height: 50,
+            width: double.infinity,
+            child: TextButton(
+              onPressed: () {},
+              style: TextButton.styleFrom(
+                backgroundColor: primaryColor,
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12)),
+              ),
+              child: Text(
+                'Checkout Now',
+                style: primaryTextStyle.copyWith(
+                    fontSize: 16, fontWeight: semiBold),
+              ),
+            ),
+            // decoration: BoxDecoration(
+            //   color: primaryColor,
+            //   borderRadius: BorderRadius.circular(12),
+            // ),
+            // padding: EdgeInsets.symmetric(vertical: 13),
+            // child: Text(
+            //   'Checkout Now',
+            //   style:
+            //       primaryTextStyle.copyWith(fontSize: 16, fontWeight: semiBold),
+            //   textAlign: TextAlign.center,
+            // ),
+          ),
         ],
       );
     }

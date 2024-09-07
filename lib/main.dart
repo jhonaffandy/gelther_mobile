@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gelther/pages/cart_page.dart';
+import 'package:gelther/pages/checkout_page.dart';
 import 'package:gelther/pages/detail_chat_page.dart';
 import 'package:gelther/pages/edit_profile_page.dart';
 import 'package:gelther/pages/home/main_page.dart';
@@ -26,6 +27,7 @@ class MyApp extends StatelessWidget {
         '/edit-profile': (context) => const EditProfilePage(),
         '/product': (context) => ProductPage(),
         '/cart': (context) => CartPage(),
+        '/checkout': (context) => CheckoutPage(),
       },
     );
   }

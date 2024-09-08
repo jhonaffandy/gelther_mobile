@@ -30,7 +30,7 @@ class MyApp extends StatelessWidget {
         routes: {
           '/': (context) => const SplashPage(),
           '/sign-in': (context) => const SignInPage(),
-          '/sign-up': (context) => const SignUpPage(),
+          '/sign-up': (context) => SignUpPage(),
           '/home': (context) => const MainPage(),
           '/chat-detail': (context) => const DetailChatPage(),
           '/edit-profile': (context) => const EditProfilePage(),

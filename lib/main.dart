@@ -29,7 +29,7 @@ class MyApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         routes: {
           '/': (context) => const SplashPage(),
-          '/sign-in': (context) => const SignInPage(),
+          '/sign-in': (context) => SignInPage(),
           '/sign-up': (context) => SignUpPage(),
           '/home': (context) => const MainPage(),
           '/chat-detail': (context) => const DetailChatPage(),

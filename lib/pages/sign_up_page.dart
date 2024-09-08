@@ -1,24 +1,40 @@
+// ignore_for_file: prefer_const_constructors
+
 import 'package:flutter/material.dart';
 import 'package:gelther/providers/auth_provider.dart';
 import 'package:gelther/theme.dart';
+import 'package:gelther/widgets/loading_button.dart';
 import 'package:provider/provider.dart';
 
 // ignore: must_be_immutable
-class SignUpPage extends StatelessWidget {
-  // const SignUpPage({super.key});
+class SignUpPage extends StatefulWidget {
+  SignUpPage({super.key});
 
+  @override
+  State<SignUpPage> createState() => _SignUpPageState();
+}
+
+class _SignUpPageState extends State<SignUpPage> {
+  // const SignUpPage({super.key});
   TextEditingController nameController = TextEditingController(text: '');
+
   TextEditingController usernameController = TextEditingController(text: '');
+
   TextEditingController emailController = TextEditingController(text: '');
+
   TextEditingController passwordController = TextEditingController(text: '');
 
-  SignUpPage({super.key});
+  bool isLoading = false;
 
   @override
   Widget build(BuildContext context) {
     AuthProvider authProvider = Provider.of<AuthProvider>(context);
 
     handleSignUp() async {
+      setState(() {
+        isLoading = true;
+      });
+
       if (await authProvider.register(
         name: nameController.text,
         username: usernameController.text,
@@ -26,7 +42,19 @@ class SignUpPage extends StatelessWidget {
         password: passwordController.text,
       )) {
         Navigator.pushNamedAndRemoveUntil(context, '/home', (route) => false);
-      } else {}
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          backgroundColor: alertColor,
+          content: Text(
+            'Gagal Register',
+            textAlign: TextAlign.center,
+          ),
+        ));
+      }
+
+      setState(() {
+        isLoading = false;
+      });
     }
 
     Widget header() {
@@ -331,7 +359,7 @@ class SignUpPage extends StatelessWidget {
               usernameInput(),
               emailInput(),
               passwordInput(),
-              signUpButton(),
+              isLoading ? LoadingButton() : signUpButton(),
               Spacer(),
               footer(),
             ],

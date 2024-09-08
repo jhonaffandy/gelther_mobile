@@ -1,10 +1,9 @@
-import 'dart:ffi';
-
 import 'package:flutter/material.dart';
 import 'package:gelther/providers/auth_provider.dart';
 import 'package:gelther/theme.dart';
 import 'package:provider/provider.dart';
 
+// ignore: must_be_immutable
 class SignUpPage extends StatelessWidget {
   // const SignUpPage({super.key});
 
@@ -12,6 +11,8 @@ class SignUpPage extends StatelessWidget {
   TextEditingController usernameController = TextEditingController(text: '');
   TextEditingController emailController = TextEditingController(text: '');
   TextEditingController passwordController = TextEditingController(text: '');
+
+  SignUpPage({super.key});
 
   @override
   Widget build(BuildContext context) {

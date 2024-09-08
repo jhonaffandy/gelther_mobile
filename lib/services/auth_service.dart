@@ -17,7 +17,7 @@ class AuthService {
     });
 
     var response = await http.post(Uri.parse(url), headers: header, body: body);
-
+    print(response.body);
     if (response.statusCode == 200) {
       var data = jsonDecode(response.body)['data'];
       UserModel user = UserModel.fromJson(data['user']);

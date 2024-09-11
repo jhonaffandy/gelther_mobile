@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:gelther/models/user_model.dart';
+import 'package:gelther/providers/auth_provider.dart';
+import 'package:provider/provider.dart';
 
 import '../../theme.dart';
 
@@ -7,6 +11,9 @@ class ProfilePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AuthProvider authProvider = Provider.of<AuthProvider>(context);
+    UserModel user = authProvider.user;
+
     Widget header() {
       return AppBar(
         backgroundColor: backgroundColor1,
@@ -18,8 +25,13 @@ class ProfilePage extends StatelessWidget {
             child: Row(
               children: [
                 ClipOval(
-                  child: Image.asset(
-                    'assets/image_profile.png',
+                  // child: Image.asset(
+                  //   'assets/image_profile.png',
+                  //   width: 64,
+                  //   height: 64,
+                  // ),
+                  child: SvgPicture.network(
+                    user.profilePhotoUrl!,
                     width: 64,
                     height: 64,
                   ),
@@ -30,14 +42,14 @@ class ProfilePage extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Hallo, Alex',
+                        'Hallo, ${user.name}',
                         style: primaryTextStyle.copyWith(
                           fontWeight: semiBold,
                           fontSize: 24,
                         ),
                       ),
                       Text(
-                        '@alexkeinn',
+                        '@${user.username}',
                         style: subtitleTextStyle.copyWith(fontSize: 16),
                       )
                     ],

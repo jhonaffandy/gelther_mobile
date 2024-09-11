@@ -1,13 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:gelther/models/user_model.dart';
+import 'package:gelther/providers/auth_provider.dart';
 import 'package:gelther/theme.dart';
 import 'package:gelther/widgets/product_card.dart';
 import 'package:gelther/widgets/product_tile.dart';
+import 'package:provider/provider.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    AuthProvider authProvider = Provider.of<AuthProvider>(context);
+    UserModel user = authProvider.user;
+
     Widget header() {
       return Container(
         margin: EdgeInsets.only(
@@ -19,14 +26,14 @@ class HomePage extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Hallo, Alex ',
+                    'Hallo, ${user.name} ',
                     style: primaryTextStyle.copyWith(
                       fontSize: 24,
                       fontWeight: semiBold,
                     ),
                   ),
                   Text(
-                    '@alexkeinn',
+                    '@${user.username}',
                     style: subtitleTextStyle.copyWith(fontSize: 16),
                   )
                 ],
@@ -36,9 +43,14 @@ class HomePage extends StatelessWidget {
               width: 54,
               height: 54,
               decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  image: DecorationImage(
-                      image: AssetImage('assets/image_profile.png'))),
+                shape: BoxShape.circle,
+                image: DecorationImage(
+                    // image: AssetImage('assets/image_profile.png'),
+                    image: NetworkImage('https://via.placeholder.com/150'!)),
+                // image: NetworkImage(user.profilePhotoUrl!)),
+              ),
+              // child:
+              //     SvgPicture.network(user.profilePhotoUrl!, fit: BoxFit.fill,),
             )
           ],
         ),
@@ -56,11 +68,11 @@ class HomePage extends StatelessWidget {
                 width: defaultMargin,
               ),
               Container(
-                padding: EdgeInsets.symmetric(
+                padding: const EdgeInsets.symmetric(
                   horizontal: 12,
                   vertical: 10,
                 ),
-                margin: EdgeInsets.only(
+                margin: const EdgeInsets.only(
                   right: 16,
                 ),
                 decoration: BoxDecoration(
@@ -74,11 +86,11 @@ class HomePage extends StatelessWidget {
                 ),
               ),
               Container(
-                padding: EdgeInsets.symmetric(
+                padding: const EdgeInsets.symmetric(
                   horizontal: 12,
                   vertical: 10,
                 ),
-                margin: EdgeInsets.only(
+                margin: const EdgeInsets.only(
                   right: 16,
                 ),
                 decoration: BoxDecoration(
@@ -92,11 +104,11 @@ class HomePage extends StatelessWidget {
                 ),
               ),
               Container(
-                padding: EdgeInsets.symmetric(
+                padding: const EdgeInsets.symmetric(
                   horizontal: 12,
                   vertical: 10,
                 ),
-                margin: EdgeInsets.only(
+                margin: const EdgeInsets.only(
                   right: 16,
                 ),
                 decoration: BoxDecoration(
@@ -110,11 +122,11 @@ class HomePage extends StatelessWidget {
                 ),
               ),
               Container(
-                padding: EdgeInsets.symmetric(
+                padding: const EdgeInsets.symmetric(
                   horizontal: 12,
                   vertical: 10,
                 ),
-                margin: EdgeInsets.only(
+                margin: const EdgeInsets.only(
                   right: 16,
                 ),
                 decoration: BoxDecoration(
@@ -128,11 +140,11 @@ class HomePage extends StatelessWidget {
                 ),
               ),
               Container(
-                padding: EdgeInsets.symmetric(
+                padding: const EdgeInsets.symmetric(
                   horizontal: 12,
                   vertical: 10,
                 ),
-                margin: EdgeInsets.only(
+                margin: const EdgeInsets.only(
                   right: 16,
                 ),
                 decoration: BoxDecoration(
@@ -170,7 +182,7 @@ class HomePage extends StatelessWidget {
 
     Widget popularProducts() {
       return Container(
-        margin: EdgeInsets.only(
+        margin: const EdgeInsets.only(
           top: 14,
         ),
         child: SingleChildScrollView(
@@ -179,7 +191,7 @@ class HomePage extends StatelessWidget {
             SizedBox(
               width: defaultMargin,
             ),
-            Row(
+            const Row(
               children: [
                 ProductCard(),
                 ProductCard(),
@@ -210,10 +222,10 @@ class HomePage extends StatelessWidget {
 
     Widget newArrivalProducts() {
       return Container(
-        margin: EdgeInsets.only(
+        margin: const EdgeInsets.only(
           top: 14,
         ),
-        child: Column(
+        child: const Column(
           children: [
             ProductTile(),
             ProductTile(),

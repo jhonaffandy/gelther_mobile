@@ -44,13 +44,16 @@ class HomePage extends StatelessWidget {
               height: 54,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                image: DecorationImage(
-                    // image: AssetImage('assets/image_profile.png'),
-                    image: NetworkImage('https://via.placeholder.com/150'!)),
-                // image: NetworkImage(user.profilePhotoUrl!)),
+                //   image: DecorationImage(
+                //       // image: AssetImage('assets/image_profile.png'),
+                //       image: NetworkImage('https://via.placeholder.com/150'!)),
+                //   // image: NetworkImage(user.profilePhotoUrl!)),
               ),
-              // child:
-              //     SvgPicture.network(user.profilePhotoUrl!, fit: BoxFit.fill,),
+              child: ClipOval(
+                  child: SvgPicture.network(
+                user.profilePhotoUrl!,
+                fit: BoxFit.fill,
+              )),
             )
           ],
         ),

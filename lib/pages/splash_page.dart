@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:gelther/providers/product_provider.dart';
 import 'package:gelther/theme.dart';

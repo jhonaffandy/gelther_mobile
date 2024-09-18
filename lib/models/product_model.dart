@@ -27,14 +27,14 @@ class ProductModel {
   ProductModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     name = json['name'];
-    price = double.parse(['price'].toString());
+    price = double.parse(json['price'].toString());
     description = json['description'];
     tag = json['tag'];
     category = CategoryModel.fromJson(json['category']);
     createdAt = DateTime.parse(json['created_at']);
     updatedAt = DateTime.parse(json['updated_at']);
     galleries = json['galleries']
-        .map((gallery) => GalleryModel.fromJson(gallery))
+        .map<GalleryModel>((gallery) => GalleryModel.fromJson(gallery))
         .toList();
   }
 

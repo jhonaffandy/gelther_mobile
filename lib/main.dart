@@ -10,6 +10,7 @@ import 'package:gelther/pages/sign_in_page.dart';
 import 'package:gelther/pages/sign_up_page.dart';
 import 'package:gelther/pages/splash_page.dart';
 import 'package:gelther/providers/auth_provider.dart';
+import 'package:gelther/providers/product_provider.dart';
 import 'package:provider/provider.dart';
 
 void main() => runApp(MyApp());
@@ -21,9 +22,8 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(
-          create: (context) => AuthProvider(),
-        ),
+        ChangeNotifierProvider(create: (context) => AuthProvider()),
+        ChangeNotifierProvider(create: (context) => ProductProvider())
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,

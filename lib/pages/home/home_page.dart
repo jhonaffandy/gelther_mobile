@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gelther/models/user_model.dart';
 import 'package:gelther/providers/auth_provider.dart';
+import 'package:gelther/providers/product_provider.dart';
 import 'package:gelther/theme.dart';
 import 'package:gelther/widgets/product_card.dart';
 import 'package:gelther/widgets/product_tile.dart';
@@ -14,6 +15,7 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     AuthProvider authProvider = Provider.of<AuthProvider>(context);
     UserModel user = authProvider.user;
+    ProductProvider productProvider = Provider.of<ProductProvider>(context);
 
     Widget header() {
       return Container(
@@ -194,12 +196,18 @@ class HomePage extends StatelessWidget {
             SizedBox(
               width: defaultMargin,
             ),
-            const Row(
-              children: [
-                ProductCard(),
-                ProductCard(),
-                ProductCard(),
-              ],
+            Row(
+              children: productProvider.products.map(
+                (product) {
+                  print(product);
+                  return ProductCard(product);
+                },
+              ).toList(),
+              // [
+              //   ProductCard(),
+              //   ProductCard(),
+              //   ProductCard(),
+              // ],
             )
           ]),
         ),
@@ -228,13 +236,19 @@ class HomePage extends StatelessWidget {
         margin: const EdgeInsets.only(
           top: 14,
         ),
-        child: const Column(
-          children: [
-            ProductTile(),
-            ProductTile(),
-            ProductTile(),
-            ProductTile(),
-          ],
+        child: Column(
+          children: productProvider.products.map(
+            (product) {
+              print(product);
+              return ProductTile(product);
+            },
+          ).toList(),
+          //     [
+          //   ProductTile(),
+          //   ProductTile(),
+          //   ProductTile(),
+          //   ProductTile(),
+          // ],
         ),
       );
     }

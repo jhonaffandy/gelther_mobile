@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:gelther/models/user_model.dart';
 import 'package:gelther/providers/auth_provider.dart';
 import 'package:gelther/theme.dart';
@@ -17,7 +16,7 @@ class EditProfilePage extends StatelessWidget {
       return AppBar(
         backgroundColor: backgroundColor1,
         leading: IconButton(
-          icon: Icon(Icons.close),
+          icon: const Icon(Icons.close),
           onPressed: () {
             Navigator.pop(context);
           },
@@ -128,21 +127,20 @@ class EditProfilePage extends StatelessWidget {
             Container(
               width: 100,
               height: 100,
-              // decoration: BoxDecoration(
-              //   shape: BoxShape.circle,
-              //   image: DecorationImage(
-              //     image: AssetImage('assets/image_profile.png'),
-              //   ),
-              // ),
-              child: ClipOval(
-                child: SvgPicture.network(user.profilePhotoUrl!),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                image: DecorationImage(
+                  fit: BoxFit.fill,
+                  image: NetworkImage(
+                      user.profilePhotoUrl ?? 'https://placehold.co/150/svg'),
+                ),
               ),
             ),
-            SizedBox(height: 30),
+            const SizedBox(height: 30),
             nameInput(),
-            SizedBox(height: 24),
+            const SizedBox(height: 24),
             usernameInput(),
-            SizedBox(height: 24),
+            const SizedBox(height: 24),
             emailInput(),
           ],
         ),

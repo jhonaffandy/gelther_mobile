@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:gelther/models/user_model.dart';
 import 'package:gelther/providers/auth_provider.dart';
 import 'package:gelther/providers/product_provider.dart';
@@ -17,6 +16,10 @@ class HomePage extends StatelessWidget {
     UserModel user = authProvider.user;
     ProductProvider productProvider = Provider.of<ProductProvider>(context);
 
+    String truncateWithEllipsis(String text, int length) {
+      return (text.length > length) ? '${text.substring(0, length)}...' : text;
+    }
+
     Widget header() {
       return Container(
         margin: EdgeInsets.only(
@@ -28,11 +31,13 @@ class HomePage extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Hallo, ${user.name} ',
+                    truncateWithEllipsis('Hallo, ${user.name} ', 20),
                     style: primaryTextStyle.copyWith(
                       fontSize: 24,
                       fontWeight: semiBold,
                     ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
                   Text(
                     '@${user.username}',
@@ -46,16 +51,12 @@ class HomePage extends StatelessWidget {
               height: 54,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                //   image: DecorationImage(
-                //       // image: AssetImage('assets/image_profile.png'),
-                //       image: NetworkImage('https://via.placeholder.com/150'!)),
-                //   // image: NetworkImage(user.profilePhotoUrl!)),
+                image: DecorationImage(
+                  image: NetworkImage(
+                    user.profilePhotoUrl ?? 'https://placehold.co/150/svg',
+                  ),
+                ),
               ),
-              child: ClipOval(
-                  child: SvgPicture.network(
-                user.profilePhotoUrl!,
-                fit: BoxFit.fill,
-              )),
             )
           ],
         ),

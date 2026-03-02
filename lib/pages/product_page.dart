@@ -1,9 +1,11 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
+import 'package:gelther/models/product_model.dart';
 import 'package:gelther/theme.dart';
 
 class ProductPage extends StatefulWidget {
-  ProductPage({super.key});
+  final ProductModel product;
+  ProductPage(this.product);
 
   @override
   State<ProductPage> createState() => _ProductPageState();

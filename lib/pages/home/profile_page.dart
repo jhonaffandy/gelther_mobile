@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gelther/models/user_model.dart';
 import 'package:gelther/providers/auth_provider.dart';
 import 'package:provider/provider.dart';
@@ -25,16 +24,21 @@ class ProfilePage extends StatelessWidget {
             child: Row(
               children: [
                 ClipOval(
+                  child: Image.network(
+                    user.profilePhotoUrl!,
+                    width: 64,
+                    height: 64,
+                  ),
                   // child: Image.asset(
                   //   'assets/image_profile.png',
                   //   width: 64,
                   //   height: 64,
                   // ),
-                  child: SvgPicture.network(
-                    user.profilePhotoUrl!,
-                    width: 64,
-                    height: 64,
-                  ),
+                  // child: SvgPicture.network(
+                  //   user.profilePhotoUrl!,
+                  //   width: 64,
+                  //   height: 64,
+                  // ),
                 ),
                 SizedBox(width: 16),
                 Expanded(
@@ -47,6 +51,8 @@ class ProfilePage extends StatelessWidget {
                           fontWeight: semiBold,
                           fontSize: 24,
                         ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                       ),
                       Text(
                         '@${user.username}',
@@ -74,7 +80,7 @@ class ProfilePage extends StatelessWidget {
 
     Widget menuItem(String text) {
       return Container(
-        margin: EdgeInsets.only(
+        margin: const EdgeInsets.only(
           top: 16,
           bottom: 4,
         ),

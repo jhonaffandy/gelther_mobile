@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gelther/models/product_model.dart';
+import 'package:gelther/pages/product_page.dart';
 import 'package:gelther/theme.dart';
 
 class ProductTile extends StatelessWidget {
@@ -9,7 +10,8 @@ class ProductTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () => Navigator.pushNamed(context, '/product'),
+      onTap: () => Navigator.push(context,
+          MaterialPageRoute(builder: (context) => ProductPage(product))),
       child: Container(
         margin: EdgeInsets.only(
           left: defaultMargin,

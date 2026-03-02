@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:gelther/models/product_model.dart';
+import 'package:gelther/pages/product_page.dart';
 import 'package:gelther/theme.dart';
 
 class ProductCard extends StatelessWidget {
@@ -12,7 +13,8 @@ class ProductCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        Navigator.pushNamed(context, '/product');
+        Navigator.push(context,
+            MaterialPageRoute(builder: (context) => ProductPage(product)));
       },
       child: Container(
         width: 215,
